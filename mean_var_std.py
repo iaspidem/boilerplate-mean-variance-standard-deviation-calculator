@@ -16,14 +16,33 @@ def calculate(list):
         'min': [],
         'sum': []
     }
+    a1_mean = []
+    a1_var = []
+    a1_std = []
+    a1_max = []
+    a1_min = []
+    a1_sum = []
     # Transpose matrix to iterate over columns (which become rows)
     for col in matrix.T:
-        print("Col:")
-        print(col)
-        a1_mean = col.mean
-        a1_var = col.var
-        a1_std = col.std
-        a1_max = 
+        #print("Col:")
+        #print(col)
+        a1_mean.append(col.mean())
+        a1_var.append(col.var())
+        a1_std.append(col.std())
+        a1_max.append(col.max())
+        a1_min.append(col.min())
+        a1_sum.append(col.sum())
+
+    a1_stats = [a1_mean, a1_var, a1_std, a1_max, a1_min, a1_sum]
+    for stat in a1_stats:
+        print("Stat")
+        print(stat)
+    i = 0
+    for value in calculations.values():
+        value.append(a1_stats[i])
+        #print(value)
+        i += 1
+
     for row in matrix:
         print("Row:")
         print(row)
