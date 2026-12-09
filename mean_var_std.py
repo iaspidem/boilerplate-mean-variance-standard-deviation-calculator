@@ -8,11 +8,22 @@ def calculate(list):
     matrix = np.array(list).reshape(3, 3)
     print(matrix)
 
-    calculations = dict()
+    calculations = {
+        'mean': [],
+        'variance': [],
+        'standard deviation': [],
+        'max': [],
+        'min': [],
+        'sum': []
+    }
     # Transpose matrix to iterate over columns (which become rows)
     for col in matrix.T:
         print("Col:")
         print(col)
+        a1_mean = col.mean
+        a1_var = col.var
+        a1_std = col.std
+        a1_max = 
     for row in matrix:
         print("Row:")
         print(row)
