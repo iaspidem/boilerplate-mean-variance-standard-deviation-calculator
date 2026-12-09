@@ -5,7 +5,16 @@ def calculate(list):
     if len(list) != 9:
         raise ValueError("List must contain nine numbers.")
     
-    matrix = np.array(list).reshape(3, 3)
+    matrix = np.array(list)
+    fl_stats = [
+        matrix.mean(),
+        matrix.var(),
+        matrix.std(),
+        matrix.max(),
+        matrix.min(),
+        matrix.sum()
+    ]
+    matrix = matrix.reshape(3, 3)
     print(matrix)
 
     calculations = {
@@ -22,6 +31,12 @@ def calculate(list):
     a1_max = []
     a1_min = []
     a1_sum = []
+    a2_mean = []
+    a2_var = []
+    a2_std = []
+    a2_max = []
+    a2_min = []
+    a2_sum = []
     # Transpose matrix to iterate over columns (which become rows)
     for col in matrix.T:
         #print("Col:")
@@ -46,6 +61,14 @@ def calculate(list):
     for row in matrix:
         print("Row:")
         print(row)
+        a2_mean.append(row.mean())
+        a2_var.append(row.var())
+        a2_std.append(row.std())
+        a2_max.append(row.max())
+        a2_min.append(row.min())
+        a2_sum.append(row.sum())
+
+    a2_stats = [a2_mean, a2_var, a2_std, a2_max, a2_min, a2_sum]
 
     """
     [[0 1 2]
